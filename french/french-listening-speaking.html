@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Écouter et parler</title><style>body{font:18px system-ui;background:#f4f7fb;color:#20334b;margin:0}main{max-width:760px;margin:auto;padding:22px}section{background:white;border:1px solid #dce5ef;border-radius:18px;padding:24px;margin:16px 0}button,select{font:inherit;padding:12px;border:1px solid #bacadd;border-radius:10px;background:white;color:inherit;margin:5px;cursor:pointer}button.primary{background:#245b91;color:white}button:disabled{opacity:.5}#prompt{font-size:27px;font-weight:600;min-height:60px}#choices button{display:block;width:100%;text-align:left}small{color:#60748a}a{color:#245b91}#answer{white-space:pre-line;line-height:1.7}#context{font-size:22px;white-space:pre-line}#context.picture{font-size:80px;text-align:center}button:focus-visible{outline:3px solid #3676aa}#answer{background:#edf5fa;padding:12px;border-radius:10px} @media(max-width:500px){main{padding:12px}section{padding:15px}button,select{font-size:16px}} </style><main><a href="index.html">← 返回法语目录</a><h1>Écouter et parler</h1><p>法语听说训练 · Écoute et réponds ! · Unité 1–2</p><section><label>主题 <select id="topic"></select></label><label>练习 <select id="mode"><option value="listen">听音辨义</option><option value="repeat">听音跟读</option><option value="speak">看瑞典语说法语</option><option value="qa">听问作答</option><option value="dialog">情景对话</option><option value="story">短对话听力</option><option value="picture">看图说法语</option></select></label><label>每轮 <select id="limit"><option>10</option><option>20</option><option value="999">全部</option></select></label><button id="start">重新开始 / 打乱</button></section><section><small id="progress"></small><p id="prompt"></p><div id="context"></div><button id="hint">提示（瑞典语）</button><p id="hinttext" hidden></p><button class="primary" id="play">🔊 正常速度</button><button id="slow">🔊 慢速</button><div id="choices"></div><p id="feedback" aria-live="polite"></p><button id="reveal">显示原文与参考答案</button><div id="answer" hidden></div><button id="model" hidden>🔊 听参考回答</button><p><button id="known">✓ 会了</button><button id="miss">再练一次</button><button id="next">下一题 →</button></p><button id="record">🎙 录音</button><button id="stop" disabled>停止</button><audio id="recording" controls hidden></audio><p><small id="status"></small></p></section><section><button id="review">复习本机错题 / 不熟练题</button><small>短对话为根据学习主题自编的练习；口语由自己对照参考答案判断；录音不上传。语音使用设备的法语语音。</small></section><section><h2>教材原声</h2><p>先听教材原声，再返回本页练习。原声在教材页面播放。</p><a href="unite1/index.html">Unité 1</a> · <a href="unite2/index.html">Unité 2（2A / 2B / 2C）</a></section></main><script>
+const raw=`问候|Bonjour !|Hej!|你好
+问候|Salut !|Hej!|嗨
+问候|Au revoir !|Hej då!|再见
+问候|À bientôt !|Vi ses snart!|回头见
+问候|À ce soir !|Vi ses ikväll!|晚上见
+问候|Bonne journée !|Ha en bra dag!|祝你一天愉快
+问候|Merci beaucoup !|Tack så mycket!|非常感谢
+问候|Ça va bien.|Det är bra.|挺好的
+自我介绍|Je m’appelle Elsa.|Jag heter Elsa.|我叫Elsa
+自我介绍|Je sais.|Jag vet.|我知道
+自我介绍|Je ne sais pas.|Jag vet inte.|我不知道
+自我介绍|Tu es formidable !|Du är fantastisk!|你真棒
+物品与游戏|une chaise|en stol|椅子
+物品与游戏|un livre|en bok|书
+物品与游戏|une voiture|en bil|汽车
+物品与游戏|un train|ett tåg|火车
+物品与游戏|un garçon|en pojke|男孩
+物品与游戏|une fille|en flicka|女孩
+物品与游戏|une maison|ett hus|房子
+物品与游戏|un chat|en katt|猫
+物品与游戏|un vélo|en cykel|自行车
+物品与游戏|un tableau|en tavla|画
+物品与游戏|À toi !|Din tur!|轮到你
+物品与游戏|À moi !|Min tur!|轮到我
+物品与游戏|D’accord.|Okej.|好的
+物品与游戏|Dommage !|Synd!|真可惜
+物品与游戏|Je gagne !|Jag vinner!|我赢了
+物品与游戏|Pourquoi ?|Varför?|为什么
+物品与游戏|Pardon !|Förlåt!|抱歉
+市场与价格|un chien|en hund|狗
+市场与价格|un avion|ett flygplan|飞机
+市场与价格|une moto|en motorcykel|摩托车
+市场与价格|un verre|ett glas|玻璃杯
+市场与价格|une table|ett bord|桌子
+市场与价格|une lampe|en lampa|灯
+市场与价格|C’est cher.|Det är dyrt.|太贵了
+市场与价格|C’est beaucoup.|Det är mycket.|很多
+市场与价格|Il y a une voiture.|Det finns en bil.|有一辆汽车
+家庭与职业|ma mère|min mamma|我的妈妈
+家庭与职业|mon père|min pappa|我的爸爸
+家庭与职业|mon frère|min bror|我的兄弟
+家庭与职业|ma sœur|min syster|我的姐妹
+家庭与职业|mon oncle|min farbror eller morbror|我的叔叔或舅舅
+家庭与职业|ma tante|min faster eller moster|我的姑姑或姨妈
+家庭与职业|mon cousin|min kusin|我的男性表亲
+家庭与职业|ma cousine|min kusin|我的女性表亲
+家庭与职业|mon grand-père|min farfar eller morfar|我的祖父或外祖父
+家庭与职业|ma grand-mère|min farmor eller mormor|我的祖母或外祖母
+家庭与职业|une professeure|en lärare|女教师
+家庭与职业|un cuisinier|en kock|厨师
+家庭与职业|un policier|en polis|警察
+家庭与职业|des photos|foton|照片
+家庭与职业|des fleurs|blommor|花
+生日与居住地|mon anniversaire|min födelsedag|我的生日
+生日与居住地|le cinq mars|den femte mars|三月五日
+生日与居住地|Elle habite à Lyon.|Hon bor i Lyon.|她住在里昂
+生日与居住地|Il habite à Marseille.|Han bor i Marseille.|他住在马赛
+问候|Madame|fru|女士
+问候|Monsieur|herr|先生
+问候|Ma chérie|min älskling|亲爱的
+问候|Ça va bien ?|Mår du bra?|你好吗
+物品与游戏|C’est encore à toi.|Det är din tur igen.|又轮到你了
+物品与游戏|Regarde !|Titta!|看
+物品与游戏|C’est vrai !|Det är sant!|没错
+物品与游戏|C’est nul !|Det är värdelöst!|真差劲
+物品与游戏|Tu gagnes toujours.|Du vinner alltid.|你总是赢
+市场与价格|une table antique|ett antikt bord|古董桌子
+市场与价格|le prix|priset|价格
+市场与价格|moderne|modern|现代的
+市场与价格|là-bas|där borta|那边
+市场与价格|peut-être|kanske|也许
+市场与价格|Tu rigoles !|Du skojar!|你开玩笑吧
+市场与价格|J’ai déjà un vélo.|Jag har redan en cykel.|我已经有自行车了
+家庭与职业|une femme|en kvinna|女人
+家庭与职业|une école|en skola|学校
+家庭与职业|les élèves|eleverna|学生们
+家庭与职业|Elle travaille là.|Hon arbetar där.|她在那里工作
+家庭与职业|un plat|en maträtt|一道菜
+家庭与职业|les enfants|barnen|孩子们
+家庭与职业|devant|framför|在前面
+家庭与职业|aussi|också|也
+自我介绍|Je suis|Jag är|我是
+自我介绍|Tu es|Du är|你是
+自我介绍|Il est|Han är|他是
+自我介绍|Elle est|Hon är|她是
+数字与年龄|J’ai|Jag har|我有
+数字与年龄|Tu as|Du har|你有
+数字与年龄|On a|Man har|人们有`;
+let data=raw.split('\n').map((l,i)=>{let [t,f,s,c]=l.split('|');return {id:'v'+i,t,f,s,c}});['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'].forEach((f,i)=>data.push({id:'n'+i,t:'数字与年龄',f,s:String(i),c:String(i)}));
+const questions=`问候|Comment ça va ?|Hur mår du?|你好吗？|Ça va bien, merci.
+自我介绍|Tu t’appelles comment ?|Vad heter du?|你叫什么名字？|Je m’appelle Elsa.
+数字与年龄|Tu as quel âge ?|Hur gammal är du?|你几岁？|J’ai douze ans.
+数字与年龄|Il a onze ans ?|Är han elva år?|他十一岁吗？|Oui, il a onze ans.
+物品与游戏|Qu’est-ce que c’est ?|Vad är det?|这是什么？（一本书）|C’est un livre.
+物品与游戏|C’est une chaise ?|Är det en stol?|这是一把椅子吗？|Oui, c’est une chaise.
+物品与游戏|C’est un chat ?|Är det en katt?|这是一只猫吗？|Oui, c’est un chat.
+市场与价格|La voiture coûte combien ?|Hur mycket kostar bilen?|汽车多少钱？（13欧元）|Elle coûte treize euros.
+市场与价格|L’avion coûte combien ?|Hur mycket kostar flygplanet?|飞机多少钱？（16欧元）|Il coûte seize euros.
+市场与价格|Tu as un vélo ?|Har du en cykel?|你有自行车吗？|Oui, j’ai un vélo. / Non, je n’ai pas de vélo.
+家庭与职业|Elle est professeure ?|Är hon lärare?|她是老师吗？|Oui, elle est professeure.
+家庭与职业|Il est cuisinier ?|Är han kock?|他是厨师吗？|Oui, il est cuisinier.
+家庭与职业|Il est policier ?|Är han polis?|他是警察吗？|Oui, il est policier.
+生日与居住地|Elle habite où, Floriane ?|Var bor Floriane?|Floriane住在哪里？|Elle habite à Lyon.
+生日与居住地|Il habite où, Gabriel ?|Var bor Gabriel?|Gabriel住在哪里？|Il habite à Marseille.
+生日与居住地|C’est quand, ton anniversaire ?|När fyller du år?|你什么时候生日？|Mon anniversaire, c’est le cinq mars. (exemple)`;
+let qs=questions.split('\n').map((l,i)=>{let [t,f,s,c,a]=l.split('|');return {id:'q'+i,t,f,s,c,a}});qs[4].context='📕';qs[7].context='🚗 13 €';qs[8].context='✈️ 16 €';qs[3].context='👦 11 ans';qs[5].context='🪑';qs[6].context='🐈';qs[10].context='Farida · 👩‍🏫';qs[11].context='Tareq · 👨‍🍳';qs[12].context='👮';
+const dialogs=[
+['问候','你遇到一位同学','Bonjour ! Comment ça va ?','Hur mår du?','Ça va bien, merci. Et toi ?'],
+['问候','放学时告别','À demain !','Vi ses imorgon!','À demain !'],
+['自我介绍','认识新同学','Salut ! Tu t’appelles comment ?','Vad heter du?','Je m’appelle Elsa.'],
+['数字与年龄','新同学问你的年龄','Tu as quel âge ?','Hur gammal är du?','J’ai douze ans.'],
+['物品与游戏','游戏中轮到你','À toi !','Din tur!','D’accord !'],
+['物品与游戏','你翻出一本书 📕','Qu’est-ce que c’est ?','Vad är det?','C’est un livre.'],
+['市场与价格','你是卖家：🚲 15 €','Le vélo coûte combien ?','Hur mycket kostar cykeln?','Il coûte quinze euros.'],
+['市场与价格','你是买家：🚗 13 €','La voiture coûte treize euros.','Bilen kostar tretton euro.','C’est cher !'],
+['家庭与职业','介绍照片中的姑姑 👩‍🏫','Elle est professeure ?','Är hon lärare?','Oui, elle est professeure.'],
+['生日与居住地','介绍 Gabriel：Marseille','Il habite où, Gabriel ?','Var bor Gabriel?','Il habite à Marseille.']].map(([t,context,f,s,a],i)=>({id:'d'+i,t,context,f,s,a,c:'示例回答，可自由表达'}));
+const stories=[
+['问候','Bonjour ! Ça va ? Oui, ça va bien, merci.','Hur mår personen?','Bra','Dåligt','Så där'],
+['自我介绍','Salut ! Je m’appelle Lina. Et toi ? Moi, je m’appelle Karim.','Vad heter pojken?','Karim','Tareq','Gabriel'],
+['数字与年龄','Tu as quel âge ? J’ai onze ans. Et toi ? J’ai douze ans.','Hur gammal är den första personen som svarar?','11','12','10'],
+['物品与游戏','À toi ! Une chaise et un livre. Oh non !','Vilka två saker nämns?','En stol och en bok','En bil och ett tåg','En katt och en cykel'],
+['市场与价格','Le vélo coûte combien ? Quinze euros. Et la lampe ? Dix euros.','Vad kostar cykeln?','15 euro','10 euro','20 euro'],
+['家庭与职业','Voici ma tante. Elle travaille à l’école. Elle est professeure.','Vad arbetar tanten som?','Lärare','Kock','Polis'],
+['生日与居住地','Floriane habite à Lyon. Gabriel habite à Marseille.','Var bor Gabriel?','Marseille','Lyon','Paris']].map(([t,f,context,s,...wrong],i)=>({id:'s'+i,t,f,context,s,wrong,c:'自编短对话，非教材原声'}));
+const pictures={'une chaise':'🪑','un livre':'📕','une voiture':'🚗','un train':'🚆','un garçon':'👦','une fille':'👧','une maison':'🏠','un chat':'🐈','un vélo':'🚲','un chien':'🐕','un avion':'✈️','une moto':'🏍️','un verre':'🥛','une table':'','une lampe':'💡','des fleurs':'💐','des photos':'📷','un cuisinier':'👨‍🍳','un policier':'👮‍♂️'};
+const $=id=>document.getElementById(id);let pool=[],i=0,done=false,review=false,missed=[];try{missed=JSON.parse(localStorage.getItem('frenchOralMissed')||'[]')}catch{};const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};['全部主题',...new Set(data.map(x=>x.t))].forEach(t=>$('topic').add(new Option(t,t)));function save(){try{localStorage.setItem('frenchOralMissed',JSON.stringify(missed))}catch{}}function mark(ok){if(!pool[i])return;let id=pool[i].id;missed=missed.filter(x=>x!==id);if(!ok)missed.push(id);save();$('feedback').textContent=ok?'✓ Très bien !':'已加入复习';}function speak(rate=1,text=pool[i]?.f){if(!text)return;if(!('speechSynthesis'in window)){ $('status').textContent='此浏览器不支持语音朗读';return}let v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('fr'));if(!v){$('status').textContent='未检测到专用法语语音，尝试系统朗读；请检查设备语言设置。';}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}function start(r=false){review=r;let m=$('mode').value,t=$('topic').value;pool=shuffle((m==='qa'?qs:m==='dialog'?dialogs:m==='story'?stories:m==='picture'?data.filter(x=>pictures[x.f]):data).filter(x=>(r||t==='全部主题'||x.t===t)&&(!r||missed.includes(x.id))));pool=pool.slice(0,r?999:Number($('limit').value));i=0;show()}function show(){let x=pool[i],m=$('mode').value;if(window.speechSynthesis)speechSynthesis.cancel();if(rec?.state==='recording')rec.stop();done=false;$('context').className=m==='picture'?'picture':'';$('context').textContent=x?(m==='picture'?pictures[x.f]:x.context||''):'';$('hinttext').hidden=true;$('hinttext').textContent=x?.s||'';$('hint').hidden=!x||m==='story'||m==='listen';$('model').hidden=true;$('choices').replaceChildren();$('feedback').textContent='';$('answer').hidden=true;$('recording').hidden=true;$('progress').textContent=x?`${i+1} / ${pool.length} · ${x.t}`:'本轮结束';$('prompt').textContent=!x?'没有更多题目':m==='speak'?x.s:m==='qa'||m==='dialog'?'Écoute et réponds.':m==='story'?'Écoute le dialogue.':m==='picture'?'Regarde et parle.':m==='repeat'?'Écoute et répète.':'Écoute et choisis.';['play','slow','reveal','known','miss','next','record'].forEach(id=>$(id).disabled=!x);if(!x)return;if(m==='speak'||m==='picture'){$('play').disabled=true;$('slow').disabled=true;}$('answer').textContent=x.f+'\n'+x.s+' · '+x.c+(x.a?'\n参考回答：'+x.a:'');if(m==='listen'||m==='story'){let others=shuffle(data.filter(y=>y.s!==x.s&&y.t===x.t));let opts=m==='story'?[x.s,...x.wrong]:[x.s,...new Set(others.map(y=>y.s))].slice(0,4);shuffle(opts).forEach(s=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{if(done)return;done=true;mark(s===x.s);$('answer').hidden=false;[...$('choices').children].forEach(c=>{c.disabled=true;if(c.textContent===x.s)c.style.background='#d9efdf'});};$('choices').append(b)})}}$('start').onclick=()=>start();$('topic').onchange=$('mode').onchange=()=>start();$('play').onclick=()=>speak();$('slow').onclick=()=>speak(.72);$('reveal').onclick=()=>{$('answer').hidden=!$('answer').hidden;$('model').hidden=$('answer').hidden||(!pool[i]?.a&&!['speak','picture'].includes($('mode').value))};$('hint').onclick=()=>{$('hinttext').hidden=!$('hinttext').hidden};$('model').onclick=()=>speak(1,pool[i]?.a||pool[i]?.f);$('known').onclick=()=>mark(true);$('miss').onclick=()=>mark(false);$('next').onclick=()=>{i++;show()};$('review').onclick=()=>start(true);let rec,stream,chunks=[];$('record').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);const recordedId=pool[i]?.id;rec.onstop=()=>{let a=$('recording');if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));a.hidden=pool[i]?.id!==recordedId;stream.getTracks().forEach(t=>t.stop());$('record').disabled=false;$('stop').disabled=true};rec.start();$('record').disabled=true;$('stop').disabled=false}catch(e){$('status').textContent='无法录音，请使用 HTTPS 网页并允许麦克风权限。'}};$('stop').onclick=()=>{if(rec?.state==='recording')rec.stop()};start();</script></html>
